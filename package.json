@@ -9,6 +9,7 @@
     "preview": "vite preview"
   },
   "dependencies": {
+    "katex": "^0.19.1",
     "onyks-web-ui": "github:knonyks/onyks-web-ui",
     "vue": "^3.5.47"
   },

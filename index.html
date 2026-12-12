@@ -1,121 +1,13 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
+<html lang="">
+  <head>
     <meta charset="UTF-8">
+    <link rel="icon" href="/favicon.ico">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>MathQuizer</title>
-    <link rel="stylesheet" href="main.css">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&icon_names=check" />
-</head>
-<body>
-    <div class="container">
-        <div class="siteTitle">MathQuizer</div>
-        <div class="breakLine"></div>
-        <div class="content">
-            <div class="settings">
-                <div class="title">Mode</div>
-                <select class="mySelect mode">
-                    <option value="0">ADDITION</option>
-                    <!-- <option value="1">SUBTRACTION</option>
-                    <option value="2">MULTIPLICATION</option>
-                    <option value="3">DIVISION</option> -->
-                </select>
-                <div class="title">Rounds</div>
-                <input type="number" class="myInput roundsAmount">
-                <div class="rowSubsection">
-                    <div class="title">Min.</div>
-                    <input type="number" class="myInput min">
-                </div>
-                <div class="rowSubsection">
-                    <div class="title">Max.</div>
-                    <input type="number" class="myInput max">
-                </div>
-                <div class="title">Numbers in the example</div>
-                <input type="number" class="myInput numbersExampleAmount">
-                <div class="rowSubsection">
-                    <div class="title">Floating-point mode</div>
-                    <div class="myCheckbox floatingPointMode disabled" data-state="false"></div>
-                </div>
-                <div class="title">Max. numbers after point</div>
-                <select class="mySelect maxNumbersAfterPoint" disabled>
-                    <option value="1">1</option>
-                    <option value="2">2</option>
-                    <option value="3">3</option>
-                </select>
-                <div class="settingsBtns">
-                    <button class="btn startBtn greenBtn">Start</button>
-                    <button class="btn aboutBtn blueBtn">About</button>
-                </div>
-            </div>
-            <div class="game">
-                <div class="gameTopBar">
-                    <div class="infoContainer roundCounter">1/2222</div>
-                    <div class="infoContainer timerCounter">231321</div>
-                </div>
-                <div class="exampleHolder">
-                    <div class="exampleHolderContent">Start in 5...</div>
-                </div>
-                <input type="number" class="myInput enterAnswer">
-                <div class="gameBtns">
-                    <button class="btn enterBtn greenBtn">Next</button>
-                    <button class="btn aboutGameBtn blueBtn">About</button>
-                </div>
-            </div>
-            <div class="results">
-                <div class="resultsTitle">Results</div>
-                <div class="resultsBasicData">
-                        <div class="resultsSummarySection">Mode:</div>
-                        <div class="resultsMode resultsSummarySectionResult">ADDITION</div>
-                        <div class="resultsSummarySection">Rounds:</div>
-                        <div class="resultsRoundsAmount resultsSummarySectionResult">5</div>
-                        <div class="resultsSummarySection">Correct rounds:</div>
-                        <div class="resultsCorrectRoundsAmount resultsSummarySectionResult">5</div>
-                        <div class="resultsSummarySection">Min:</div>
-                        <div class="resultsMin resultsSummarySectionResult">5</div>
-                        <div class="resultsSummarySection">Max:</div>
-                        <div class="resultsMax resultsSummarySectionResult">10</div>
-                        <div class="resultsSummarySection">Numbers in the example:</div>
-                        <div class="resultsNumbersExampleAmount resultsSummarySectionResult">5</div>
-                        <div class="resultsSummarySection">Floating-point mode:</div>
-                        <div class="resultsFloatingPointMode resultsSummarySectionResult">on</div>
-                        <div class="resultsSummarySection">Max. numbers after point:</div>
-                        <div class="resultsMaxNumbersAfterPoint resultsSummarySectionResult">3</div>
-                        <div class="resultsSummarySection">Correct rounds percent:</div>
-                        <div class="resultsCorrectRoundsPercent resultsSummarySectionResult">50%</div>
-                        <div class="resultsSummarySection">Summary time:</div>
-                        <div class="resultsSummaryTime resultsSummarySectionResult">20 s</div>
-                        <div class="resultsSummarySection">Avg. time of answer:</div>
-                        <div class="resultsAvgTimeOfAnswer resultsSummarySectionResult">2 s</div>
-                </div>
-                <div class="resultsList">
-                    <!-- <div class="resultsExample">
-                        <div class="resultsExampleTitle">Example no. 1</div>
-                        <div class="resultsExampleContent">
-                            <div class="resultsExampleExample resultsExampleData">5 + 5</div>
-                            <div class="resultsExampleHeader">User answer:</div>
-                            <div class="resultsExampleUserAnswer resultsExampleData">10</div>
-                            <div class="resultsExampleHeader">Correct answer:</div>
-                            <div class="resultsExampleUserCorrectAnswer resultsExampleData">10</div>
-                            <div class="resultsExampleHeader">Time:</div>
-                            <div class="resultsExampleUserCorrectAnswer resultsExampleData">10 s</div>
-                        </div>
-                    </div> -->
-                </div>
-                <div class="resultsBtns">
-                    <button class="btn exportBtn greenBtn">Export</button>
-                    <button class="btn exitBtn blueBtn">Exit</button>
-                </div>
-            </div>
-        </div>
-        <div class="breakLine"></div>
-        <div class="footer">zero-jedynkowy - 2025</div>
-    </div>
-    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
-    <script src="main.js"></script>
-</body>
+    <title>Vite App</title>
+  </head>
+  <body data-onyks-theme="dark">
+    <div id="app"></div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
 </html>
-
-

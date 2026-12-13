@@ -2,6 +2,8 @@
     import { html } from 'lit';
     import { reactive } from 'vue';
 
+    const emit = defineEmits(['return']);
+
     const results = reactive({
         columns:
         [
@@ -41,9 +43,29 @@
 </script>
 
 <template>
-    <onyks-table class="table" striped :columns="results.columns" :data="results.data"></onyks-table>
-    <onyks-container align="end">
-        <onyks-button class="btn">Return</onyks-button>
+    <onyks-container type="stack" gap="m">
+        <onyks-container type="grid" cols="4" gap="m" mobile-breakpoint="500">
+            <onyks-card heading="Efficiency" subcols="2" heading-size="l">
+                <onyks-container align="" justify="center" class="efficiency-container">
+                    <onyks-header size="4xl">80%</onyks-header>
+                    <onyks-header size="s">22/2212</onyks-header>
+                </onyks-container>
+            </onyks-card>
+            <onyks-container subcols="2" type="grid" gap="m">
+                <onyks-card heading="Mode" heading-size="l">
+                    <onyks-header size="m">Addition</onyks-header>
+                </onyks-card>
+                <onyks-card heading="Number of Exercises" heading-size="l">
+                    <onyks-header size="m">5</onyks-header>
+                </onyks-card>
+            </onyks-container>
+
+
+        </onyks-container>
+        <onyks-table class="table" striped :columns="results.columns" :data="results.data"></onyks-table>
+        <onyks-container align="end">
+            <onyks-button class="btn" @click="emit('return')">Return</onyks-button>
+        </onyks-container>
     </onyks-container>
 </template>
 
@@ -56,5 +78,10 @@
     .btn
     {
         min-width: 100px;
+    }
+
+    .efficiency-container
+    {
+        height: 100%;
     }
 </style>

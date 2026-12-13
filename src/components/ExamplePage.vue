@@ -1,12 +1,41 @@
 <script setup lang="js">
-    import { onMounted, ref } from 'vue';
-    import katex from 'katex';
-    import { computed } from 'vue';
+    import { reactive, ref, computed, onMounted } from 'vue';
+    import { generateExample } from '@/utils';
     import 'katex/dist/katex.min.css';
+    import katex from 'katex';
 
+    const settings = defineModel('settings',
+    {
+        default: () => ({
+            operation: 'addition',
+            min: 0,
+            max: 100,
+            numberOfExercises: 10,
+            maxTime: 60,
+            numbersPerExercise: 2,
+            floatingPointMode: false,
+        })
+    });
 
-    const renderedHtml = computed(() =>
-        katex.renderToString("c = \\pm\\sqrt{a^2 + b^2}", 
+    const game = reactive(
+    {
+        index: 1,
+        timeRemaining: 60,
+        example: 
+        {
+            result: 0,
+            latex: '',
+            numbers: []
+        }
+    })
+
+    onMounted(() => 
+    {
+        game.example = generateExample(settings.value.operation, settings.value.min, settings.value.max, settings.value.numbersPerExercise, settings.value.floatingPointMode);
+    });
+
+    const exampleRender = computed(() =>
+        katex.renderToString(game.example.latex, 
         {
             throwOnError: false
         })
@@ -15,28 +44,26 @@
 
 <template>
     <onyks-container gap="m">
-        <onyks-text>20/200</onyks-text>
-        <onyks-loading-bar value="60" background="green" size="l" striped animated></onyks-loading-bar>
-        <onyks-card heading="">
-            <onyks-container gap="m">
-                <onyks-header size="xl" v-html="renderedHtml" />
+        <onyks-loading-bar :value="game.timeRemaining" :max="settings.maxTime" background="green" size="l" striped animated></onyks-loading-bar>
+        <onyks-card heading-size="l" :heading="`Exercise ${game.index} of ${settings.numberOfExercises}` ">
+            <onyks-container gap="m" style="overflow-y: auto;" padding="m">
+                <onyks-header style="width: 1000px;" size="xl" v-html="exampleRender" />
             </onyks-container>
         </onyks-card>
         <onyks-header>Answer</onyks-header>
-        <form>
-        <onyks-container gap="m">
-            <onyks-textfield type="number"  class="textfield" size="l"></onyks-textfield>
-            <onyks-card>
-                <onyks-container gap="m" type="grid" cols="3">
-                    <onyks-button block size="s" background="error">End</onyks-button>
-                    <onyks-button block size="s" background="warning">Skip</onyks-button>
-                    <onyks-button block size="s" background="success">Continue</onyks-button>
-                </onyks-container>
-            </onyks-card>
-        </onyks-container>
-        </form>
+        <!-- <form> -->
+            <onyks-container gap="m">
+                <onyks-textfield step="0.001" type="number"  class="textfield" size="l" autocomplete = "off"></onyks-textfield>
+                <onyks-card>
+                    <onyks-container gap="m" type="grid" cols="2">
+                        <onyks-button block size="m" background="error" variant="outline">End</onyks-button>
+                        <onyks-button block size="m" background="success" variant="outline">Continue</onyks-button>
+                    </onyks-container>
+                </onyks-card>
+            </onyks-container>
+        <!-- </form> -->
         <onyks-container align="end">
-            <onyks-button>Return</onyks-button>
+            <onyks-button @click="emit('return')" class="btn">Return</onyks-button>
         </onyks-container>
     </onyks-container>
 </template>

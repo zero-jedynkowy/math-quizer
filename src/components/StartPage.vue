@@ -3,15 +3,7 @@
 
     const model = defineModel(
     {
-        default: () => ({
-            operation: 'addition',
-            min: 0,
-            max: 100,
-            numberOfExercises: 10,
-            maxTime: 60,
-            numbersPerExercise: 2,
-            floatingPointMode: false
-        })
+        default: () => ({})
     });
 
     const checkSettings = () => 
@@ -26,7 +18,7 @@
             emit('error', 'Number of exercises must be between 1 and 100.');
             return false;
         }
-        if (model.value.maxTime < 10 || model.value.maxTime > 300) 
+        if (model.value.maxTime < 5 || model.value.maxTime > 300) 
         {
             emit('error', 'Max time must be between 10 and 300 seconds.');
             return false;
@@ -53,12 +45,11 @@
         model.value.min = 0;
         model.value.max = 100;
         model.value.numberOfExercises = 10;
-        model.value.maxTime = 60;
+        model.value.maxTime = 5;
         model.value.numbersPerExercise = 2;
         model.value.floatingPointMode = false;
     }
 </script>
-
 
 <template>
     <onyks-container type="stack" gap="m">
@@ -66,7 +57,7 @@
         <onyks-container type="grid" cols="2" mobile-breakpoint="500" gap="m">
             <onyks-container gap="m">
                 <onyks-header>Mode</onyks-header>
-                <onyks-select @change="model.operation = $event.target.value" name="Operation" required class="select">
+                <onyks-select v-model="model.operation" @change="model.operation = $event.target.value" name="Operation" required class="select">
                     <onyks-select-option value="addition">Addition</onyks-select-option>
                     <onyks-select-option value="subtraction">Subtraction</onyks-select-option>
                     <onyks-select-option value="multiplication">Multiplication</onyks-select-option>
@@ -100,13 +91,5 @@
 </template>
 
 <style lang="css" scoped>
-    .textfield 
-    {
-        width: 100%;
-    }
 
-    .select
-    {
-        height: 100%;
-    }
 </style>    

@@ -14,19 +14,19 @@ export const generateExample = (mode, min, max, numberOfNumbers, floatingPointMo
     console.log(mode);
     if (mode === 'addition')
     {
-        example.result = numbers.reduce((acc, number) => acc + number, 0);
+        example.correctResult = numbers.reduce((acc, number) => acc + number, 0);
     }
     if (mode === 'subtraction')
     {
-        example.result = numbers.reduce((acc, number) => acc - number);
+        example.correctResult = numbers.reduce((acc, number) => acc - number);
     }
     if (mode === 'multiplication')
     {
-        example.result = numbers.reduce((acc, number) => acc * number, 1);
+        example.correctResult = numbers.reduce((acc, number) => acc * number, 1);
     }
     if (mode === 'division')
     {
-        example.result = numbers.reduce((acc, number) => acc / number);
+        example.correctResult = numbers.reduce((acc, number) => acc / number);
     }
 
     example.latex = numbers.map((number, index) => {
@@ -41,4 +41,7 @@ export const generateExample = (mode, min, max, numberOfNumbers, floatingPointMo
     return example
 };
 
-
+export const compareUserAndRealResult = (user, realResult) => 
+{
+    return Number(user) === realResult;
+};

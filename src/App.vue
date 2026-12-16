@@ -4,26 +4,25 @@
   import ResultsPage from './components/ResultsPage.vue';
   import StartPage from './components/StartPage.vue';
   import { ref } from 'vue';
+  import 'katex/dist/katex.min.css';
 
-  const currentPage = ref('start');
+  const state = reactive(
+  {
+    results: [],
+    settings: 
+    {
+      operation: 'addition',
+      min: 0,
+      max: 100,
+      numberOfExercises: 10,
+      maxTime: 5,
+      numbersPerExercise: 2,
+      floatingPointMode: false
+    },
+    page: 'start'
+  })
   const toastContainer = ref(null);
 
-  const settings = reactive(
-  {
-    operation: 'addition',
-    min: 0,
-    max: 100,
-    numberOfExercises: 10,
-    maxTime: 60,
-    numbersPerExercise: 2,
-    floatingPointMode: false
-  });
-
-  const results = reactive(
-  {
-
-  });
-  
   const handleError = (errorMessage) => 
   {
     toastContainer.value.show(errorMessage, { type: 'error', closable: true });
@@ -38,9 +37,15 @@
     <onyks-header size="4xl" underline>MathQuizer</onyks-header>
     <onyks-alert size="s" type="success">MathQuizer is a simple math quiz application. It allows you to practice addition, subtraction, multiplication, and division problems.</onyks-alert>
     <Transition mode="out-in">
-      <start-page v-if="currentPage === 'start'" v-model="settings" @ready="currentPage = 'example'" @error="handleError" />
-      <example-page v-else-if="currentPage === 'example'" v-model:settings="settings" v-model:results="results" @return="currentPage = 'start'" />
-      <results-page v-else @return="currentPage = 'start'" />
+      <start-page v-if="state.page === 'start'" v-model="state.settings" @ready="state.page = 'example'" @error="handleError" />
+      <example-page v-else-if="state.page === 'example'" 
+        v-model:settings="state.settings" 
+        v-model:results="state.results" 
+        @return="state.page = 'start'" 
+        @end="state.page = 'result'" />
+      <results-page v-else-if="state.page === 'result'" 
+      @return="state.page = 'start'" v-model:results="state.results"
+      v-model:settings="state.settings"/>
     </Transition>
   </onyks-container>
   <onyks-toast-container ref="toastContainer"></onyks-toast-container>
@@ -83,6 +88,11 @@
 
   .btn
   {
-      min-width: 100px;
+    min-width: 100px;
+  }
+
+  onyks-textfield
+  {
+    width: 100%;
   }
 </style>

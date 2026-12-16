@@ -15,11 +15,12 @@
         const efficiency = totalExercises > 0
             ? (correctAnswers / totalExercises * 100).toFixed(2)
             : '0.00'
-
+        const efficiencyRaw = correctAnswers + '/' + totalExercises
         return {
             operation: settings.value.operation.toUpperCase(),
             numberOfExercises: totalExercises,
-            efficiency: efficiency + '%'
+            efficiency: efficiency + '%',
+            efficiencyRaw: efficiencyRaw
         }
     })
 
@@ -71,7 +72,7 @@
             <onyks-card heading="Efficiency" subcols="2" heading-size="l">
                 <onyks-container align="" justify="center" class="efficiency-container">
                     <onyks-header size="4xl">{{ infoTiles.efficiency }}</onyks-header>
-                    <onyks-header size="s">{{  }}</onyks-header>
+                    <onyks-header size="s">{{ infoTiles.efficiencyRaw }}</onyks-header>
                 </onyks-container>
             </onyks-card>
             <onyks-container subcols="2" type="grid" gap="m">

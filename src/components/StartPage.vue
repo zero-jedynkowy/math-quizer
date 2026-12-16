@@ -52,7 +52,7 @@
 </script>
 
 <template>
-    <onyks-container type="stack" gap="m">
+    <onyks-container type="stack" gap="m" class="subcontainer">
         <onyks-header underline size="l">Settings</onyks-header>
         <onyks-container type="grid" cols="2" mobile-breakpoint="500" gap="m">
             <onyks-container gap="m">
@@ -62,6 +62,9 @@
                     <onyks-select-option value="subtraction">Subtraction</onyks-select-option>
                     <onyks-select-option value="multiplication">Multiplication</onyks-select-option>
                     <onyks-select-option value="division">Division</onyks-select-option>
+                    <onyks-select-option value="root">Square root</onyks-select-option>
+                    <onyks-select-option value="power">Power</onyks-select-option>
+                    <onyks-select-option value="mixed">Mixed</onyks-select-option>
                 </onyks-select>
             </onyks-container>
 

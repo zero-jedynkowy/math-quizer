@@ -34,8 +34,10 @@
 
 <template>
   <onyks-container class="container" padding="l" gap="m">
-    <onyks-header size="4xl" underline>MathQuizer</onyks-header>
-    <onyks-alert size="s" type="success">MathQuizer is a simple math quiz application. It allows you to practice addition, subtraction, multiplication, and division problems.</onyks-alert>
+    <onyks-container class="subcontainer" gap="m" type="stack">
+      <onyks-header size="4xl" underline>MathQuizer</onyks-header>
+      <onyks-alert size="s" type="success">MathQuizer is a simple math quiz application. It allows you to practice addition, subtraction, multiplication, and division problems.</onyks-alert>
+    </onyks-container>
     <Transition mode="out-in">
       <start-page v-if="state.page === 'start'" v-model="state.settings" @ready="state.page = 'example'" @error="handleError" />
       <example-page v-else-if="state.page === 'example'" 
@@ -75,7 +77,11 @@
   {
     margin: 0;
     padding: 0;
-    overflow-y: auto;
+  }
+
+  body
+  {
+    overflow-y: scroll;
   }
 
   #app

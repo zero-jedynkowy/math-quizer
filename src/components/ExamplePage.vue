@@ -52,6 +52,8 @@
                 game.example = {...generateExample(settings.value.operation, settings.value.min, settings.value.max, settings.value.numbersPerExercise, settings.value.floatingPointMode)}
                 game.startTimer()
             }
+            game.example.userAnswer = ''
+            answerInput.value.focus()
         },
         resetTimer()
         {
@@ -74,6 +76,12 @@
                 }
             }, 1000);
         },
+        end()
+        {
+            game.saveExample()
+            game.resetTimer()
+            emit('end')
+        }
     })
     const exampleRender = computed(() =>
         katex.renderToString(game.example.latex, 
@@ -97,13 +105,12 @@
         if(e.key == 'Enter')
         {
             game.nextExample()
-            answerInput.value.focus()
         }
     }
 </script>
 
 <template>
-    <onyks-container gap="m" @keydown="handleEnter" ref="container">
+    <onyks-container gap="m" @keydown="handleEnter" ref="container" class="subcontainer">
         <onyks-loading-bar :value="game.timeRemaining" :max="settings.maxTime" background="green" size="l" striped animated></onyks-loading-bar>
         <onyks-card heading-size="l" :heading="`Exercise ${game.index} of ${settings.numberOfExercises}` ">
             <onyks-container gap="m" style="overflow-y: auto;" padding="m">
@@ -115,7 +122,7 @@
             <onyks-textfield ref="answerInput" v-model="game.example.userAnswer" step="0.001" type="number"  class="textfield" size="l" autocomplete = "off"></onyks-textfield>
             <onyks-card>
                 <onyks-container gap="m" type="grid" cols="2">
-                    <onyks-button block size="m" background="error" variant="outline" @click="emit('end')">End</onyks-button>
+                    <onyks-button block size="m" background="error" variant="outline" @click="game.end">End</onyks-button>
                     <onyks-button block size="m" background="success" variant="outline" @click="game.nextExample">Continue</onyks-button>
                 </onyks-container>
             </onyks-card>
